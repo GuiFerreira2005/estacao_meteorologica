@@ -1,6 +1,6 @@
 const CONFIG = {
   URL_BASE: "",
-  INTERVALO_MS: 16000,
+  INTERVALO_MS: 5000,
   MAX_PONTOS: 100
 };
 // ideal  [min, max]: dentro dela o valor está normal
