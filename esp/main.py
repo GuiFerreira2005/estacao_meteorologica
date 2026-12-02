@@ -8,7 +8,7 @@ print("MINI ESTAÇÃO METEOROLÓGICA INTELIGENTE - MODO AUTÔNOMO")
 print("=" * 60)
 
 # Intervalo seguro de atualização entre leituras (15 segundos)
-INTERVALO_LEITURA_S = 15
+INTERVALO_LEITURA_S = 5
 
 while True:
     print("\n--- Iniciando Novo Ciclo de Monitoramento ---")
