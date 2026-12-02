@@ -10,7 +10,7 @@ const SENSORES = [
   { id: "temp_dht", sensor: "DHT22", nome: "Temperatura", un: "°C", casas: 1, cor: "#e4572e",
     ideal: [20, 28], limite: [10, 35] }, // Valores de exemplo adicionados
   { id: "umidade", sensor: "DHT22", nome: "Umidade", un: "%", casas: 1, cor: "#2e86e4",
-    ideal: [40, 60], limite: [30, 80] }, // Valores de exemplo adicionados
+    ideal: [40, 80], limite: [30, 90] }, // Valores de exemplo adicionados
   { id: "pressao", sensor: "BMP280", nome: "Pressão", un: "hPa", casas: 1, cor: "#7b4fd1",
     ideal: null, limite: null },
   { id: "gas", sensor: "MQ-135", nome: "Qualidade do ar", un: "ppm", casas: 0, cor: "#2f9e44",
