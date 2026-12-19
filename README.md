@@ -13,6 +13,16 @@ Assista à demonstração completa da estação meteorológica operando na banca
 
 ---
 
+## 🌐 Demo Online (Render)
+
+Dashboard publicado em **https://estacao-meteorologica-kjfw.onrender.com/** — o backend Flask serve o site e a API na mesma origem, com deploy via Gunicorn no Render.
+
+> **Nota:** a estação foi desmontada após a conclusão do projeto, então a demo exibe os **últimos dados coletados** (não há telemetria ao vivo). No plano gratuito do Render, o primeiro acesso pode demorar alguns segundos enquanto o serviço acorda.
+
+![Dashboard da estação](docs/dashboard.png)
+
+---
+
 ## 📋 Sobre o Projeto
 
 A ausência de monitoramento microclimático localizado dificulta a identificação de ilhas de calor e a tomada de decisões sustentáveis na gestão urbana. Este projeto soluciona esse problema por meio de uma arquitetura IoT distribuída e de baixo acoplamento, dividida em três camadas principais:
@@ -135,20 +145,25 @@ estacao_meteorologica/
 │
 ├── computador/                 # Serviços de Backend e Persistência em Python
 │   ├── conexao_mqtt.py         # Subscriber Paho-MQTT v2.0+ com INSERT parametrizado (anti-SQLi)
-│   └── rota_db.py              # API REST em Flask (/api/atual e /api/historico) com CORS
+│   ├── criar_banco.py          # Criação do schema SQLite (tabelas estacao e leitura)
+│   │
+│   └── rota_db.py              # API REST em Flask (/api/atual e /api/historico) com CORS; serve o site na mesma origem e inicializa o banco
 │
 ├── site/                       # Frontend Web (Dashboard Público Interativo)
 │   ├── index.html              # Estrutura semântica do painel de monitoramento
 │   ├── css/
 │   │   └── style.css           # Estilização responsiva com suporte a temas Claro/Escuro
 │   └── js/
-│       ├── api.js              # Consumo da API Flask (suporta modo real e simulado/mock)
+│       ├── api.js              # Consumo da API Flask na mesma origem (USAR_MOCK p/ dados simulados)
 │       ├── alertas.js          # Lógica matemática de verificação de faixas (Normal/Atenção/Crítico)
 │       ├── charts.js           # Renderização dinâmica de histórico com Chart.js
 │       ├── map.js              # Plotagem geoespacial com Leaflet JS e Geometria Analítica
 │       └── main.js             # Sincronização periódica da interface
 │
-├── db_estacao.db               # Arquivo de banco de dados relacional SQLite 3
+├── docs/
+│   └── dashboard.png           # Screenshot do dashboard
+├── requirements.txt            # Dependências do backend (Flask, Paho-MQTT, Gunicorn)
+├── .gitignore                  # Ignora .venv, __pycache__, *.db e .env*
 └── README.md                   # Documentação oficial do projeto
 ```
 
@@ -165,13 +180,13 @@ estacao_meteorologica/
 ### 2. Backend e API REST (`computador/`)
 Certifique-se de ter o **Python 3.9+** instalado e instale as dependências necessárias:
 ```bash
-pip install paho-mqtt flask flask-cors
+pip install -r requirements.txt
 ```
-Inicie o receptor MQTT (em um terminal) para gravar os dados recebidos no SQLite:
+O banco SQLite é criado automaticamente na inicialização (`criar_banco.py`/`rota_db.py`) — o arquivo `db_estacao.db` não é versionado. Inicie o receptor MQTT (em um terminal) para gravar os dados recebidos no SQLite:
 ```bash
 python computador/conexao_mqtt.py
 ```
-Inicie o servidor da API Flask (em outro terminal) na porta `8000`:
+Inicie o servidor Flask (em outro terminal) — ele serve o dashboard e a API na mesma origem, na porta `8000` (ou na porta definida pela variável `PORT`, como no Render):
 ```bash
 python computador/rota_db.py
 ```
@@ -180,8 +195,8 @@ python computador/rota_db.py
 * `GET http://localhost:8000/api/historico` — Retorna a série histórica para renderização dos gráficos.
 
 ### 3. Dashboard Web (`site/`)
-1. Verifique em `site/js/api.js` se a configuração está apontando para a API local (`USAR_MOCK: false` e `URL_BASE: "http://localhost:8000"`).
-2. Abra o arquivo `site/index.html` utilizando um servidor web local (como a extensão *Live Server* no VS Code ou `python -m http.server` dentro da pasta `site/`).
+
+O dashboard é servido pelo próprio Flask na mesma origem da API (`site/js/api.js` usa `URL_BASE: ""`), então basta abrir `http://localhost:8000/` com o backend rodando — ou acessar a [demo online no Render](https://estacao-meteorologica-kjfw.onrender.com/), que exibe os últimos dados coletados. Para testar a interface sem backend, defina `USAR_MOCK: true` em `site/js/api.js` (dados simulados).
 
 ---
 
