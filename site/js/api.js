@@ -1,5 +1,6 @@
 const CONFIG = {
-  URL_BASE: "",
+  USAR_MOCK: false, // true = dados simulados, sem backend
+  URL_BASE: "", // mesma origem: o Flask serve o site e a API
   INTERVALO_MS: 5000,
   MAX_PONTOS: 100
 };
