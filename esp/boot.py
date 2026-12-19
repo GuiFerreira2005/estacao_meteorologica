@@ -8,8 +8,8 @@ import gc
 esp.osdebug(None) #biblioteca esp
 
 #CONEXAO WIFI
-wifi_ssid = "Wokwi-GUEST"
-wifi_senha= ""
+wifi_ssid = "SEU_SSID"
+wifi_senha = "SUA_SENHA"
 
 def conectar_wifi(): #Biblioteca Network
   wlan = network.WLAN(network.STA_IF)
